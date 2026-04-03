@@ -109,7 +109,7 @@ const pricing = [
   },
 ];
 
-const frameworks = ["SOC 2", "ISO 27001", "NIST", "GDPR", "HIPAA"];
+const frameworks = ["SOC 2", "ISO 27001", "NIST", "GDPR", "HIPAA", "NIS2"];
 
 export default function Home() {
   return (
