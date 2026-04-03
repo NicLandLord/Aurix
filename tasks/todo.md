@@ -58,6 +58,13 @@
 
 ## Git
 
-- [ ] Initialiser un dépôt Git à la racine du projet
-- [ ] Créer un premier commit propre si la configuration Git locale le permet
-- [ ] Vérifier l'état du dépôt et préparer la suite pour le branchement Vercel
+- [x] Initialiser un dépôt Git à la racine du projet
+- [x] Créer un premier commit propre si la configuration Git locale le permet
+- [x] Vérifier l'état du dépôt et préparer la suite pour le branchement Vercel
+
+### Revue Git
+
+- Dépôt Git initialisé sur la branche `main`
+- Commit créé : `0f188a2` (`Initial commit`)
+- Working tree propre
+- Aucun remote configuré pour l'instant
