@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getCurrentUser } from "@/lib/auth";
 
 const features = [
   {
@@ -113,7 +114,9 @@ const pricing = [
 
 const frameworks = ["SOC 2", "ISO 27001", "NIST", "GDPR", "HIPAA", "NIS2"];
 
-export default function Home() {
+export default async function Home() {
+  const currentUser = await getCurrentUser();
+
   return (
     <main className="relative isolate overflow-hidden">
       <section className="relative min-h-svh overflow-hidden">
@@ -130,10 +133,10 @@ export default function Home() {
               </p>
             </div>
             <Link
-              href="/workspace"
+              href={currentUser ? "/workspace" : "/sign-in"}
               className="hidden rounded-full border border-line-strong bg-panel/70 px-5 py-2 text-sm font-semibold text-foreground shadow-[0_0_30px_rgba(237,181,93,0.08)] hover:-translate-y-0.5 hover:border-amber/60 hover:bg-panel-strong md:inline-flex"
             >
-              Ouvrir la web app
+              {currentUser ? "Ouvrir la web app" : "Se connecter"}
             </Link>
           </header>
 
@@ -152,10 +155,10 @@ export default function Home() {
               </p>
               <div className="fade-rise-delay-2 mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
                 <Link
-                  href="/workspace"
+                  href={currentUser ? "/workspace" : "/sign-up"}
                   className="rounded-full bg-amber px-6 py-3.5 text-sm font-semibold text-[#140f08] shadow-[0_10px_40px_rgba(237,181,93,0.24)] hover:-translate-y-0.5 hover:bg-amber-strong"
                 >
-                  Entrer dans l’app
+                  {currentUser ? "Entrer dans l’app" : "Créer un compte"}
                 </Link>
                 <p className="text-sm leading-7 text-muted">
                   Déploiement rapide, scoring en temps réel, restitution prête
@@ -398,10 +401,10 @@ export default function Home() {
               </div>
               <div className="lg:justify-self-end">
                 <Link
-                  href="/workspace"
+                  href={currentUser ? "/workspace" : "/sign-up"}
                   className="inline-flex rounded-full bg-amber px-6 py-3.5 text-sm font-semibold text-[#140f08] shadow-[0_10px_40px_rgba(237,181,93,0.24)] hover:-translate-y-0.5 hover:bg-amber-strong"
                 >
-                  Accéder au workspace
+                  {currentUser ? "Accéder au workspace" : "Ouvrir un compte"}
                 </Link>
               </div>
             </div>

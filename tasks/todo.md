@@ -125,6 +125,7 @@
 ## MVP Web App Aurix
 
 - [x] Phase 1 - Poser la surface applicative initiale de la web app
+- [x] Phase Auth - Ajouter un système de compte et protéger le workspace
 - [ ] Phase 2 - Ajouter le flux d'import documentaire et de cadrage d'audit
 - [ ] Phase 3 - Produire le gap analysis IA et la vue des écarts
 - [ ] Phase 4 - Générer le plan de remédiation, les exports et la restitution
@@ -133,6 +134,7 @@
 ### Détail des phases
 
 - Phase 1 : workspace applicatif, navigation, tableau de bord des audits, création d'un audit et structure des états.
+- Phase Auth : inscription, connexion, session, déconnexion et contrôle d'accès au workspace.
 - Phase 2 : import de documents, sélection des frameworks, métadonnées d'audit, suivi des pièces reçues.
 - Phase 3 : moteur d'analyse, scoring, vue des écarts par priorité, contrôles couverts et manquants.
 - Phase 4 : plan d'action priorisé, exports partageables, synthèse direction et statut d'avancement.
@@ -148,3 +150,20 @@
   - `/workspace` : OK
   - `/workspace/new` : OK
   - `/workspace/audits/fintrust-soc2-q2` : OK
+
+### Revue Auth
+
+- Routes créées : `/sign-up`, `/sign-in`, `/auth/sign-up`, `/auth/sign-in`, `/auth/sign-out`
+- Protection ajoutée sur le segment `/workspace` via `src/app/workspace/layout.tsx`
+- Session ajoutée via cookie HTTP-only signé
+- Persistance actuelle : store local `data/auth-store.json`
+- Secret supporté : `AURIX_AUTH_SECRET`
+- `npm.cmd run lint` : OK
+- `npm.cmd run build` : OK
+- Vérification HTTP locale du parcours complet :
+  - accès anonyme à `/workspace` : redirection vers `/sign-in`
+  - inscription : OK
+  - accès authentifié au workspace : OK
+  - déconnexion : OK
+  - accès après déconnexion : redirection vers `/sign-in`
+- Limite connue : la persistance actuelle est locale au projet ; pour la production Vercel il faudra migrer vers une base durable ou un fournisseur géré type Clerk / Auth0.

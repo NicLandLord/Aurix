@@ -1,12 +1,13 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { getCurrentUser } from "@/lib/auth";
 
 const navigation = [
   { href: "/workspace", label: "Audits" },
   { href: "/workspace/new", label: "Nouveau dossier" },
 ];
 
-export function WorkspaceShell({
+export async function WorkspaceShell({
   title,
   eyebrow,
   description,
@@ -19,6 +20,8 @@ export function WorkspaceShell({
   actions?: ReactNode;
   children: ReactNode;
 }) {
+  const currentUser = await getCurrentUser();
+
   return (
     <main className="min-h-svh bg-[radial-gradient(circle_at_top_left,rgba(246,201,123,0.14),transparent_22%),linear-gradient(180deg,#070706_0%,#0a0908_100%)]">
       <div className="mx-auto max-w-7xl px-6 py-6 sm:px-8 lg:px-12">
@@ -43,12 +46,32 @@ export function WorkspaceShell({
                 ))}
               </div>
             </div>
-            <div className="flex flex-col gap-3 text-sm text-muted sm:items-end">
-              <span className="rounded-full border border-line bg-amber-soft px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-amber-strong">
-                MVP web app
-              </span>
-              <span>Surface applicative initiale pour lancer les premiers audits.</span>
-            </div>
+            {currentUser ? (
+              <div className="flex flex-col gap-3 text-sm text-muted sm:items-end">
+                <span className="rounded-full border border-line bg-amber-soft px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-amber-strong">
+                  Compte actif
+                </span>
+                <div className="text-right">
+                  <p className="font-semibold text-foreground">{currentUser.name}</p>
+                  <p>{currentUser.email}</p>
+                </div>
+                <form action="/auth/sign-out" method="post">
+                  <button
+                    type="submit"
+                    className="rounded-full border border-line bg-white/5 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-muted hover:border-amber/40 hover:text-foreground"
+                  >
+                    Se déconnecter
+                  </button>
+                </form>
+              </div>
+            ) : (
+              <div className="flex flex-col gap-3 text-sm text-muted sm:items-end">
+                <span className="rounded-full border border-line bg-amber-soft px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-amber-strong">
+                  MVP web app
+                </span>
+                <span>Surface applicative initiale pour lancer les premiers audits.</span>
+              </div>
+            )}
           </div>
         </header>
 
