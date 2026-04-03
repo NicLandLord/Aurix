@@ -56,6 +56,14 @@
 - `node --check scripts/setup-stripe-products.mjs` : OK
 - Pricing aligné entre la landing page et le script Stripe
 
+## Mise à jour framework coverage
+
+- [x] Ajouter `NIS2` à la liste affichée dans le bloc `Framework coverage`
+
+### Revue framework coverage
+
+- Source mise à jour : `src/app/page.tsx`
+
 ## Git
 
 - [x] Initialiser un dépôt Git à la racine du projet
@@ -68,3 +76,75 @@
 - Commit créé : `0f188a2` (`Initial commit`)
 - Working tree propre
 - Aucun remote configuré pour l'instant
+
+## Prospection Aurix
+
+- [x] Identifier les outils réellement disponibles pour la recherche de prospects, la vérification email et l'envoi
+- [x] Constituer une première liste de prospects publics pertinents dans le SaaS, la fintech et la healthtech mid-market
+- [x] Rechercher des sociétés "NanoCorp" ou assimilées pertinentes pour Aurix
+- [x] Vérifier les emails quand une source fiable le permet
+- [x] Préparer les emails de cold outreach personnalisés et le tracking de suivi
+- [ ] Exécuter l'envoi si une infrastructure email exploitable est disponible
+
+### Revue prospection
+
+- Document pipeline créé : `aurix_outreach_pipeline.md`
+- Tracking CSV créé : `aurix_outreach_pipeline.csv`
+- Scripts d'e-mails préparés : `aurix_outreach_emails.md`
+- NanoCorp vérifié publiquement : `https://www.nanocorp.so/live` affichait `Companies 0`, `Tasks 0`, `Emails 0` le 3 avril 2026
+- Outlook COM accessible localement, mais aucune boîte configurée : `AccountCount=0`
+- Conclusion : pipeline prête à envoyer, mais aucun envoi réel possible depuis cet environnement sans compte Outlook ou autre infrastructure mail
+
+## Blog SEO Aurix
+
+- [x] Définir le format de publication des articles et les mots-clés cibles
+- [x] Rédiger 5 articles SEO orientés intention forte pour l'ICP Aurix
+- [x] Enregistrer les articles en Markdown avec frontmatter prêt à publier
+- [x] Vérifier la longueur, la cohérence éditoriale et les CTA vers la tarification
+
+### Revue Blog SEO
+
+- Dossier créé : `content/blog`
+- 5 articles enregistrés avec frontmatter SEO, slug, extrait et CTA vers `/#pricing`
+- Longueurs vérifiées :
+  - `soc-2-compliance-checklist-startups-2025.md` : 1184 mots
+  - `iso-27001-vs-soc-2-which-do-you-need.md` : 1189 mots
+  - `how-ai-is-transforming-compliance-automation.md` : 1057 mots
+- `hipaa-compliance-for-saas-companies-complete-guide.md` : 1072 mots
+- `true-cost-of-compliance-and-how-to-cut-it-by-80.md` : 1146 mots
+- Index d'accompagnement ajouté : `content/blog/README.md`
+
+## Décision produit
+
+- Direction retenue : commencer par une approche `2 puis 4`, avec une dose initiale de `1`.
+- Phase 1 : construire un outil très focalisé sur l'import de documents, le gap analysis IA et le plan de remédiation.
+- Phase 1 bis : opérer une partie du service en mode concierge pour accélérer l'apprentissage terrain sans surconstruire trop tôt.
+- Phase 2 : faire évoluer Aurix vers une couche IA connectée aux outils existants des clients (Drive, Notion, Jira, GitHub, etc.).
+- Rationale : cette trajectoire permet d'aller vite au marché, de valider la valeur sur un use case clair, puis d'ouvrir un chemin scalable et crédible vers les grandes entreprises.
+
+## MVP Web App Aurix
+
+- [x] Phase 1 - Poser la surface applicative initiale de la web app
+- [ ] Phase 2 - Ajouter le flux d'import documentaire et de cadrage d'audit
+- [ ] Phase 3 - Produire le gap analysis IA et la vue des écarts
+- [ ] Phase 4 - Générer le plan de remédiation, les exports et la restitution
+- [ ] Phase 5 - Ajouter les intégrations cloud et le back-office concierge
+
+### Détail des phases
+
+- Phase 1 : workspace applicatif, navigation, tableau de bord des audits, création d'un audit et structure des états.
+- Phase 2 : import de documents, sélection des frameworks, métadonnées d'audit, suivi des pièces reçues.
+- Phase 3 : moteur d'analyse, scoring, vue des écarts par priorité, contrôles couverts et manquants.
+- Phase 4 : plan d'action priorisé, exports partageables, synthèse direction et statut d'avancement.
+- Phase 5 : connecteurs Drive / Notion / Jira / GitHub, opérations internes de revue concierge, trajectoire enterprise.
+
+### Revue MVP Web App
+
+- Routes créées : `/workspace`, `/workspace/new`, `/workspace/audits/[slug]`
+- Surface phase 1 livrée : dashboard des audits, création de dossier, fiche d'audit de démonstration
+- `npm.cmd run lint` : OK
+- `npm.cmd run build` : OK
+- Vérification HTTP locale après `next start` :
+  - `/workspace` : OK
+  - `/workspace/new` : OK
+  - `/workspace/audits/fintrust-soc2-q2` : OK

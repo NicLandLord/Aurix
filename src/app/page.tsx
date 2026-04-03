@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const features = [
   {
     index: "01",
@@ -127,12 +129,12 @@ export default function Home() {
                 AI Compliance Audit Platform
               </p>
             </div>
-            <a
-              href="#pricing"
+            <Link
+              href="/workspace"
               className="hidden rounded-full border border-line-strong bg-panel/70 px-5 py-2 text-sm font-semibold text-foreground shadow-[0_0_30px_rgba(237,181,93,0.08)] hover:-translate-y-0.5 hover:border-amber/60 hover:bg-panel-strong md:inline-flex"
             >
-              Voir les offres
-            </a>
+              Ouvrir la web app
+            </Link>
           </header>
 
           <div className="relative grid flex-1 items-center gap-16 py-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(320px,0.95fr)] lg:py-20">
@@ -149,12 +151,12 @@ export default function Home() {
                 plan de remédiation exploitable par vos équipes.
               </p>
               <div className="fade-rise-delay-2 mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-                <a
-                  href="#pricing"
+                <Link
+                  href="/workspace"
                   className="rounded-full bg-amber px-6 py-3.5 text-sm font-semibold text-[#140f08] shadow-[0_10px_40px_rgba(237,181,93,0.24)] hover:-translate-y-0.5 hover:bg-amber-strong"
                 >
-                  Réserver une démo
-                </a>
+                  Entrer dans l’app
+                </Link>
                 <p className="text-sm leading-7 text-muted">
                   Déploiement rapide, scoring en temps réel, restitution prête
                   pour vos parties prenantes.
@@ -395,12 +397,12 @@ export default function Home() {
                 </h2>
               </div>
               <div className="lg:justify-self-end">
-                <a
-                  href="#pricing"
+                <Link
+                  href="/workspace"
                   className="inline-flex rounded-full bg-amber px-6 py-3.5 text-sm font-semibold text-[#140f08] shadow-[0_10px_40px_rgba(237,181,93,0.24)] hover:-translate-y-0.5 hover:bg-amber-strong"
                 >
-                  Planifier une démonstration
-                </a>
+                  Accéder au workspace
+                </Link>
               </div>
             </div>
           </div>
