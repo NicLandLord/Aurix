@@ -92,14 +92,26 @@ export async function POST(request: Request) {
     answers: payload.answers!,
   };
 
-  const audit = await buildAuditRecord({
-    intake,
-    userId: user.id,
-  });
+  try {
+    const audit = await buildAuditRecord({
+      intake,
+      userId: user.id,
+    });
 
-  await insertAudit(audit);
+    await insertAudit(audit);
 
-  return NextResponse.json({
-    slug: audit.slug,
-  });
+    return NextResponse.json({
+      slug: audit.slug,
+    });
+  } catch (error) {
+    return NextResponse.json(
+      {
+        error:
+          error instanceof Error
+            ? error.message
+            : "L'analyse n'a pas pu être enregistrée sur ce déploiement.",
+      },
+      { status: 503 },
+    );
+  }
 }

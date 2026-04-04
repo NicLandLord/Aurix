@@ -20,38 +20,46 @@ type AuthStore = {
 const storeDirectory = path.join(process.cwd(), "data");
 const storePath = path.join(storeDirectory, "auth-store.json");
 
-async function ensureStoreFile() {
-  await mkdir(storeDirectory, { recursive: true });
+function getEmptyStore(): AuthStore {
+  return {
+    users: [],
+  };
+}
 
-  try {
-    await readFile(storePath, "utf8");
-  } catch {
-    await writeFile(
-      storePath,
-      JSON.stringify(
-        {
-          users: [],
-        },
-        null,
-        2,
-      ),
-      "utf8",
-    );
+function isReadOnlyFsError(error: unknown) {
+  if (!(error instanceof Error)) {
+    return false;
   }
+
+  const code = (error as NodeJS.ErrnoException).code;
+  return code === "EROFS" || code === "EPERM";
 }
 
 async function readStore(): Promise<AuthStore> {
-  await ensureStoreFile();
-  const content = await readFile(storePath, "utf8");
-  return JSON.parse(content) as AuthStore;
+  try {
+    const content = await readFile(storePath, "utf8");
+    return JSON.parse(content) as AuthStore;
+  } catch {
+    return getEmptyStore();
+  }
 }
 
 async function writeStore(store: AuthStore) {
-  await ensureStoreFile();
-  const tempPath = `${storePath}.tmp`;
+  try {
+    await mkdir(storeDirectory, { recursive: true });
+    const tempPath = `${storePath}.tmp`;
 
-  await writeFile(tempPath, JSON.stringify(store, null, 2), "utf8");
-  await rename(tempPath, storePath);
+    await writeFile(tempPath, JSON.stringify(store, null, 2), "utf8");
+    await rename(tempPath, storePath);
+  } catch (error) {
+    if (isReadOnlyFsError(error)) {
+      throw new Error(
+        "La persistance locale des comptes n'est pas disponible sur ce déploiement.",
+      );
+    }
+
+    throw error;
+  }
 }
 
 export async function findUserByEmail(email: string) {

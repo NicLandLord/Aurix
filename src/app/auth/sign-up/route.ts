@@ -10,11 +10,23 @@ function redirectWithError(request: Request, path: string, error: string) {
 export async function POST(request: Request) {
   const formData = await request.formData();
 
-  const result = await registerUser({
-    name: String(formData.get("name") ?? ""),
-    email: String(formData.get("email") ?? ""),
-    password: String(formData.get("password") ?? ""),
-  });
+  let result;
+
+  try {
+    result = await registerUser({
+      name: String(formData.get("name") ?? ""),
+      email: String(formData.get("email") ?? ""),
+      password: String(formData.get("password") ?? ""),
+    });
+  } catch (error) {
+    return redirectWithError(
+      request,
+      "/sign-up",
+      error instanceof Error
+        ? error.message
+        : "Le compte n’a pas pu être créé sur ce déploiement.",
+    );
+  }
 
   if (result.error) {
     return redirectWithError(request, "/sign-up", result.error);

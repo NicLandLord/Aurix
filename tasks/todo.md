@@ -210,3 +210,19 @@
 - Badge rôle/abonnement visible dans le header workspace : `src/components/workspace/workspace-shell.tsx`
 - Compte créé dans `data/auth-store.json` avec `role=admin` et `subscriptionTier=enterprise`
 - `npm.cmd run lint` : OK
+
+## Correctif production workspace
+
+- [x] Corriger la lecture des stores locaux sur filesystem Vercel en lecture seule
+- [x] Renvoyer une erreur propre sur les écritures non supportées en prod
+- [x] Vérifier `lint`, `build` et le comportement de `/workspace`
+
+### Revue correctif production workspace
+
+- Cause racine identifiée dans les logs Vercel : `GET /workspace` renvoyait `500` avec `Error: EROFS: read-only file...`
+- Source du bug : `src/lib/auth-store.ts` et `src/lib/audit-store.ts` tentaient de créer/écrire les fichiers même lors d'une simple lecture
+- Correctif appliqué : lecture safe sans écriture implicite ; erreur métier explicite si une écriture locale est tentée sur un déploiement en lecture seule
+- Route durcie : `src/app/auth/sign-up/route.ts`
+- Route durcie : `src/app/api/audits/route.ts`
+- `npm.cmd run lint` : OK
+- `npm.cmd run build` : OK

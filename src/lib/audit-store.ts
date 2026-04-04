@@ -11,37 +11,45 @@ type AuditStore = {
 const storeDirectory = path.join(process.cwd(), "data");
 const storePath = path.join(storeDirectory, "audit-store.json");
 
-async function ensureStoreFile() {
-  await mkdir(storeDirectory, { recursive: true });
+function getEmptyStore(): AuditStore {
+  return {
+    audits: [],
+  };
+}
 
-  try {
-    await readFile(storePath, "utf8");
-  } catch {
-    await writeFile(
-      storePath,
-      JSON.stringify(
-        {
-          audits: [],
-        } satisfies AuditStore,
-        null,
-        2,
-      ),
-      "utf8",
-    );
+function isReadOnlyFsError(error: unknown) {
+  if (!(error instanceof Error)) {
+    return false;
   }
+
+  const code = (error as NodeJS.ErrnoException).code;
+  return code === "EROFS" || code === "EPERM";
 }
 
 async function readStore(): Promise<AuditStore> {
-  await ensureStoreFile();
-  const content = await readFile(storePath, "utf8");
-  return JSON.parse(content) as AuditStore;
+  try {
+    const content = await readFile(storePath, "utf8");
+    return JSON.parse(content) as AuditStore;
+  } catch {
+    return getEmptyStore();
+  }
 }
 
 async function writeStore(store: AuditStore) {
-  await ensureStoreFile();
-  const tempPath = `${storePath}.tmp`;
-  await writeFile(tempPath, JSON.stringify(store, null, 2), "utf8");
-  await rename(tempPath, storePath);
+  try {
+    await mkdir(storeDirectory, { recursive: true });
+    const tempPath = `${storePath}.tmp`;
+    await writeFile(tempPath, JSON.stringify(store, null, 2), "utf8");
+    await rename(tempPath, storePath);
+  } catch (error) {
+    if (isReadOnlyFsError(error)) {
+      throw new Error(
+        "La persistance locale des audits n'est pas disponible sur ce déploiement.",
+      );
+    }
+
+    throw error;
+  }
 }
 
 export async function listAuditsForUser(userId: string) {
