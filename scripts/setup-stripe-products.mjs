@@ -25,7 +25,7 @@ const plans = [
     name: "Aurix Enterprise",
     amount: 39900,
     description:
-      "For organizations with complex compliance needs. Includes everything in Professional plus custom framework support, a dedicated compliance advisor, SSO and advanced security, unlimited team members, custom integrations, SLA guarantee, and on-call support.",
+      "For organizations with complex compliance needs. Includes everything in Professional plus custom framework support, SSO and advanced security, unlimited team members, custom integrations, SLA guarantee, and on-call support.",
     paymentLinkMessage:
       "Abonnement Aurix Enterprise actif. Votre equipe peut maintenant beneficier des fonctions avancees, du SSO et d'un accompagnement dedie.",
   },

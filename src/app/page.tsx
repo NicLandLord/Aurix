@@ -106,7 +106,6 @@ const pricing = [
     features: [
       "Tout ce qui est inclus dans Professional",
       "Support de frameworks personnalisés",
-      "Conseiller conformité dédié",
       "SSO et sécurité avancée",
       "Membres illimités",
       "Intégrations sur mesure",
