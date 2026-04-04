@@ -1,14 +1,20 @@
 import { CreateAuditForm } from "@/components/workspace/create-audit-form";
 import { WorkspaceShell } from "@/components/workspace/workspace-shell";
+import { requireUser } from "@/lib/auth";
 
-export default function NewAuditPage() {
+export default async function NewAuditPage() {
+  const currentUser = await requireUser();
+
   return (
     <WorkspaceShell
-      eyebrow="Phase 1"
-      title="Cadrer un nouvel audit avant l’intake documentaire"
-      description="Cette étape fixe l’entreprise, le référentiel cible, le contact principal et l’échéance. C’est le point d’entrée du MVP avant l’arrivée du vrai flux d’upload."
+      eyebrow="MVP produit"
+      title="Lancer une analyse de readiness réelle"
+      description="Ce parcours remplace la maquette initiale. Le questionnaire alimente maintenant un score, des écarts priorisés, un plan d’action et un rapport exportable."
     >
-      <CreateAuditForm />
+      <CreateAuditForm
+        initialContactName={currentUser.name}
+        initialContactEmail={currentUser.email}
+      />
     </WorkspaceShell>
   );
 }

@@ -126,9 +126,9 @@
 
 - [x] Phase 1 - Poser la surface applicative initiale de la web app
 - [x] Phase Auth - Ajouter un système de compte et protéger le workspace
-- [ ] Phase 2 - Ajouter le flux d'import documentaire et de cadrage d'audit
-- [ ] Phase 3 - Produire le gap analysis IA et la vue des écarts
-- [ ] Phase 4 - Générer le plan de remédiation, les exports et la restitution
+- [x] Phase 2 - Ajouter le flux de questionnaire et de cadrage d'audit
+- [x] Phase 3 - Produire le gap analysis IA et la vue des écarts
+- [x] Phase 4 - Générer le plan de remédiation, les exports et la restitution
 - [ ] Phase 5 - Ajouter les intégrations cloud et le back-office concierge
 
 ### Détail des phases
@@ -167,3 +167,32 @@
   - déconnexion : OK
   - accès après déconnexion : redirection vers `/sign-in`
 - Limite connue : la persistance actuelle est locale au projet ; pour la production Vercel il faudra migrer vers une base durable ou un fournisseur géré type Clerk / Auth0.
+
+## MVP Produit Réel
+
+- [x] Définir le modèle de données du questionnaire, du scoring et du rapport
+- [x] Construire le questionnaire de readiness multi-étapes dans `/workspace/new`
+- [x] Ajouter une persistance simple des audits et des réponses en local
+- [x] Implémenter le moteur d'analyse avec enrichissement IA et fallback déterministe
+- [x] Afficher le dashboard de score, les écarts et les recommandations dans la fiche d'audit
+- [x] Ajouter l'export PDF et un partage par e-mail
+- [x] Relier le site marketing au flux produit réel
+- [x] Vérifier `lint`, `build` et un parcours complet de création d'analyse
+
+### Revue MVP Produit Réel
+
+- Nouvelles routes : `/api/audits`, `/api/audits/[slug]/report`
+- Nouveau store local : `data/audit-store.json`
+- Questionnaire live livré dans `/workspace/new`
+- Rapport live livré dans `/workspace/audits/[slug]`
+- Export PDF livré avec `pdf-lib`
+- `npm.cmd run lint` : OK
+- `npm.cmd run build` : OK
+- Vérification locale complète via HTTP sur `next dev` :
+  - accès anonyme à `/workspace` : redirection vers `/sign-in`
+  - inscription : OK
+  - accès authentifié au workspace : OK
+  - création d'une analyse via `POST /api/audits` : OK
+  - ouverture du rapport `/workspace/audits/[slug]` : OK
+  - export `/api/audits/[slug]/report` : OK (`application/pdf`, 4220 octets)
+- Note de vérification : en `next start` local, le cookie sécurisé de session n'est pas renvoyé en HTTP, ce qui empêche la validation de l'auth en local non-HTTPS ; ce comportement est attendu et ne bloque pas une prod Vercel en HTTPS.

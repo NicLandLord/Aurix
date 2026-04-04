@@ -9,7 +9,6 @@ const statusClasses: Record<AuditStatus, string> = {
 
 const stageClasses: Record<AuditStage, string> = {
   intake: "border-white/10 bg-white/5 text-muted",
-  documents: "border-[#9dc4ff30] bg-[#9dc4ff12] text-[#d3e2ff]",
   analysis: "border-[#edb55d40] bg-[#edb55d12] text-[#f3cf8c]",
   remediation: "border-[#ffd38e38] bg-[#ffd38e10] text-[#f7ddb2]",
   reporting: "border-[#9fd1a040] bg-[#9fd1a014] text-[#d6ead7]",

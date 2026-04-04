@@ -3,6 +3,12 @@ import { getCurrentUser } from "@/lib/auth";
 
 const features = [
   {
+    index: "00",
+    title: "Readiness questionnaire",
+    description:
+      "Un questionnaire web structuré pour qualifier la posture sécurité, le périmètre et les processus critiques avant l'audit.",
+  },
+  {
     index: "01",
     title: "AI gap analysis",
     description:
@@ -37,9 +43,9 @@ const features = [
 const steps = [
   {
     step: "01",
-    title: "Upload policies",
+    title: "Complete assessment",
     description:
-      "Importez vos politiques, procédures, questionnaires et preuves existantes dans un espace structuré.",
+      "Répondez au questionnaire de readiness pour cadrer votre posture actuelle et votre framework cible.",
   },
   {
     step: "02",
@@ -155,14 +161,13 @@ export default async function Home() {
               </p>
               <div className="fade-rise-delay-2 mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
                 <Link
-                  href={currentUser ? "/workspace" : "/sign-up"}
+                  href={currentUser ? "/workspace/new" : "/sign-up"}
                   className="rounded-full bg-amber px-6 py-3.5 text-sm font-semibold text-[#140f08] shadow-[0_10px_40px_rgba(237,181,93,0.24)] hover:-translate-y-0.5 hover:bg-amber-strong"
                 >
-                  {currentUser ? "Entrer dans l’app" : "Créer un compte"}
+                  {currentUser ? "Lancer une analyse" : "Créer un compte"}
                 </Link>
                 <p className="text-sm leading-7 text-muted">
-                  Déploiement rapide, scoring en temps réel, restitution prête
-                  pour vos parties prenantes.
+                  Questionnaire live, scoring immédiat et rapport exploitable à partager.
                 </p>
               </div>
 
