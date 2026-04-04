@@ -7,6 +7,21 @@ const navigation = [
   { href: "/workspace/new", label: "Nouveau dossier" },
 ];
 
+function getSubscriptionLabel(
+  tier: "starter" | "professional" | "enterprise",
+) {
+  switch (tier) {
+    case "starter":
+      return "Starter";
+    case "professional":
+      return "Professional";
+    case "enterprise":
+      return "Enterprise";
+    default:
+      return tier;
+  }
+}
+
 export async function WorkspaceShell({
   title,
   eyebrow,
@@ -48,9 +63,14 @@ export async function WorkspaceShell({
             </div>
             {currentUser ? (
               <div className="flex flex-col gap-3 text-sm text-muted sm:items-end">
-                <span className="rounded-full border border-line bg-amber-soft px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-amber-strong">
-                  Compte actif
-                </span>
+                <div className="flex flex-wrap justify-end gap-2">
+                  <span className="rounded-full border border-line bg-amber-soft px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-amber-strong">
+                    {currentUser.role === "admin" ? "Admin" : "Compte actif"}
+                  </span>
+                  <span className="rounded-full border border-line bg-white/5 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-foreground">
+                    {getSubscriptionLabel(currentUser.subscriptionTier)}
+                  </span>
+                </div>
                 <div className="text-right">
                   <p className="font-semibold text-foreground">{currentUser.name}</p>
                   <p>{currentUser.email}</p>

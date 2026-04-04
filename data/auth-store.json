@@ -1,3 +1,13 @@
 {
-  "users": []
+  "users": [
+    {
+      "id": "ea433f4c-c75e-4f6d-b231-8c84ea859fa9",
+      "name": "Admin Aurix",
+      "email": "admin@aurix.local",
+      "passwordHash": "d24d8a3968f2d6e6370bedc9a14884fe:7d50a43d8c4370f7b6e20a8c4fd8f4e3951fb94c76351c4394daffbd8aa6dd527a82054c57d4f9061038b288925a404fcd57c581fe48486bfc9778eb4e61f2ff",
+      "role": "admin",
+      "subscriptionTier": "enterprise",
+      "createdAt": "2026-04-04T07:53:30.910Z"
+    }
+  ]
 }

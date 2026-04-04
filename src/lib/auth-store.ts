@@ -8,6 +8,8 @@ export type StoredUser = {
   name: string;
   email: string;
   passwordHash: string;
+  role: "admin" | "member";
+  subscriptionTier: "starter" | "professional" | "enterprise";
   createdAt: string;
 };
 

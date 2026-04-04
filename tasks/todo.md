@@ -194,5 +194,19 @@
   - accès authentifié au workspace : OK
   - création d'une analyse via `POST /api/audits` : OK
   - ouverture du rapport `/workspace/audits/[slug]` : OK
-  - export `/api/audits/[slug]/report` : OK (`application/pdf`, 4220 octets)
+- export `/api/audits/[slug]/report` : OK (`application/pdf`, 4220 octets)
 - Note de vérification : en `next start` local, le cookie sécurisé de session n'est pas renvoyé en HTTP, ce qui empêche la validation de l'auth en local non-HTTPS ; ce comportement est attendu et ne bloque pas une prod Vercel en HTTPS.
+
+## Compte admin local
+
+- [x] Étendre le modèle utilisateur avec rôle et abonnement
+- [x] Créer un compte admin avec le plan `Enterprise`
+- [x] Vérifier la présence du compte dans le store local
+
+### Revue compte admin local
+
+- Store auth mis à jour : `src/lib/auth-store.ts`
+- Session auth enrichie : `src/lib/auth.ts`
+- Badge rôle/abonnement visible dans le header workspace : `src/components/workspace/workspace-shell.tsx`
+- Compte créé dans `data/auth-store.json` avec `role=admin` et `subscriptionTier=enterprise`
+- `npm.cmd run lint` : OK

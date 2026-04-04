@@ -20,6 +20,8 @@ export type AuthUser = {
   id: string;
   name: string;
   email: string;
+  role: "admin" | "member";
+  subscriptionTier: "starter" | "professional" | "enterprise";
 };
 
 type AuthResult =
@@ -120,6 +122,8 @@ function toAuthUser(user: StoredUser): AuthUser {
     id: user.id,
     name: user.name,
     email: user.email,
+    role: user.role,
+    subscriptionTier: user.subscriptionTier,
   };
 }
 
@@ -178,6 +182,8 @@ export async function registerUser({
     name: name.trim(),
     email: normalizedEmail,
     passwordHash: hashPassword(password),
+    role: "member",
+    subscriptionTier: "starter",
     createdAt: new Date().toISOString(),
   };
 
