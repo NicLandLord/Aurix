@@ -66,7 +66,8 @@ function appendFormValue(form, key, value) {
 }
 
 async function stripeRequest(secretKey, method, path, payload) {
-  const url = new URL(path, STRIPE_API_BASE);
+  const normalizedPath = path.startsWith("/") ? path.slice(1) : path;
+  const url = new URL(normalizedPath, `${STRIPE_API_BASE}/`);
   const headers = {
     Authorization: `Bearer ${secretKey}`,
     "Stripe-Version": STRIPE_API_VERSION,

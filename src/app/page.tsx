@@ -75,8 +75,8 @@ const pricing = [
       "Rapports en langage clair",
       "Support par e-mail",
     ],
-    ctaLabel: "Démarrer l’essai gratuit",
-    ctaHref: "#footer",
+    ctaLabel: "Choisir Starter",
+    ctaHref: "https://buy.stripe.com/test_9B6bJ20ha9mm8Lx38X2B200",
   },
   {
     tier: "Professional",
@@ -94,8 +94,8 @@ const pricing = [
       "Accès API",
     ],
     badge: "Le plus populaire",
-    ctaLabel: "Démarrer l’essai gratuit",
-    ctaHref: "#footer",
+    ctaLabel: "Choisir Professional",
+    ctaHref: "https://buy.stripe.com/test_fZu3cwd3W1TUf9V10P2B201",
     featured: true,
   },
   {
@@ -113,8 +113,8 @@ const pricing = [
       "SLA garanti",
       "Support on-call",
     ],
-    ctaLabel: "Contacter l’équipe commerciale",
-    ctaHref: "#footer",
+    ctaLabel: "Choisir Enterprise",
+    ctaHref: "https://buy.stripe.com/test_3cIbJ20ha0PQf9V10P2B202",
   },
 ];
 

@@ -20,13 +20,20 @@
 ## Tâche Stripe
 
 - [x] Préparer un script idempotent pour créer les produits Stripe Aurix et leurs liens de paiement
-- [ ] Exécuter le script contre Stripe avec authentification valide
-- [ ] Vérifier que les Payment Links répondent correctement
+- [x] Exécuter le script contre Stripe avec authentification valide
+- [x] Vérifier que les Payment Links répondent correctement
 
 ### Revue Stripe
 
 - `node --check scripts/setup-stripe-products.mjs` : OK
 - `npm run stripe:setup-products` sans secret : échec attendu avec message clair sur `STRIPE_SECRET_KEY`
+- Correctif appliqué : normalisation du path Stripe dans `scripts/setup-stripe-products.mjs`
+- Exécution réelle en mode `test` : OK
+- Payment Links vérifiés : `200`
+  - Starter : `https://buy.stripe.com/test_9B6bJ20ha9mm8Lx38X2B200`
+  - Professional : `https://buy.stripe.com/test_fZu3cwd3W1TUf9V10P2B201`
+  - Enterprise : `https://buy.stripe.com/test_3cIbJ20ha0PQf9V10P2B202`
+- Landing page pricing mise à jour : CTA branchés sur les trois liens Stripe test
 
 ## Étude de marché Aurix
 
